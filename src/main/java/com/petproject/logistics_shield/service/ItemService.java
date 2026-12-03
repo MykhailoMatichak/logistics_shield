@@ -5,6 +5,8 @@ import com.petproject.logistics_shield.persistence.repository.ItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ItemService {
 
@@ -13,5 +15,9 @@ public class ItemService {
 
     public Item save(Item item) {
         return itemRepository.save(item);
+    }
+
+    public List<Item> findAll() {
+        return itemRepository.findAll();
     }
 }
