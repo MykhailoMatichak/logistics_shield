@@ -2,27 +2,63 @@ package com.petproject.logistics_shield.controller;
 
 import com.petproject.logistics_shield.persistence.entity.Item;
 import com.petproject.logistics_shield.service.ItemService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.json.JsonMapper;
 
-import java.util.List;
+import java.util.*;
 
 
 @RestController
-@RequestMapping("/item")
+@RequestMapping("/api/items")
+@RequiredArgsConstructor
 public class ItemController {
 
-    @Autowired
-    private ItemService itemService;
+    private final ItemService itemService; //service injection
 
-    @PostMapping
-    public String save(@RequestBody Item item) {
+    @PostMapping()
+    public ResponseEntity<Item> save(@RequestBody Item item) {
         Item savedItem = itemService.save(item);
-        return "Saved with ID: " + savedItem.getId();
+        return new ResponseEntity<>(savedItem, HttpStatus.CREATED); //HTTP status code
     }
 
-    @GetMapping("/all")
+    @GetMapping()
     public List<Item> findAll() {
         return itemService.findAll();
     }
+
+    @GetMapping("/{id}")
+    public Item findById(@PathVariable UUID id){
+        return itemService.findById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Item put(@PathVariable UUID id, @RequestBody Item item){
+        return itemService.put(id, item);
+    }
+
+    @PatchMapping("/{id}")
+    public Item patch(@PathVariable UUID id,
+                          @RequestBody Map<String, Object> patchPayload){
+        return itemService.patch(id, patchPayload);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id){
+        itemService.delete(id);
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
