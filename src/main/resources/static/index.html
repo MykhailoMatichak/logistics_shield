@@ -7,7 +7,16 @@
 </head>
 <script>
     async function getItems() {
-        const response = await fetch('/items');
+        const response = await fetch('/api/items');
+
+        const data = await response.json();
+
+        document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+</script>
+<script>
+    async function getWarehouses() {
+        const response = await fetch('/api/warehouses');
 
         const data = await response.json();
 
@@ -19,6 +28,8 @@
 
 
 <button class="btn btn-primary" onclick="getItems()">Get all Items</button>
+
+<button class="btn btn-primary" onclick="getWarehouses()">Get all Warehouses</button>
 
 <pre id="output" class="mt-4 p-3 bg-light border rounded">Result...</pre>
 

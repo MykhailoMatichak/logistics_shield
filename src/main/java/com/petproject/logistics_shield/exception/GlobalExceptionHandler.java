@@ -11,10 +11,17 @@ import java.time.Instant;
 public class GlobalExceptionHandler{
 
     @ExceptionHandler(ItemNotFoundException.class)
-    public ProblemDetail hadleItemNotFound(ItemNotFoundException ex){
-
+    public ProblemDetail handleItemNotFound(ItemNotFoundException ex){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problem.setTitle("Item not found");
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
+
+    @ExceptionHandler(WarehouseNotFoundException.class)
+    public ProblemDetail handleWarehouseNotFound(WarehouseNotFoundException ex1){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex1.getMessage());
+        problem.setTitle("Warehouse not found");
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }
