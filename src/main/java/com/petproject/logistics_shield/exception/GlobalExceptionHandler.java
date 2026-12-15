@@ -25,4 +25,12 @@ public class GlobalExceptionHandler{
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }
+
+    @ExceptionHandler(InvalidPatchException.class)
+    public ProblemDetail handleInvalidPatchException(InvalidPatchException ex2){
+        ProblemDetail probem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex2.getMessage());
+        probem.setTitle("Invalid PATCH request");
+        probem.setProperty("timestamp", Instant.now());
+        return probem;
+    }
 }
