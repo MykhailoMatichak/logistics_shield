@@ -49,10 +49,10 @@ public class ItemService {
             throw new RuntimeException("Item id is not allowed in request body - " + id);
         }
 
-        Item patchItem = jsonMapper.updateValue(tempItem, patchPayload);
+        Item patchItem =
+                jsonMapper.updateValue(tempItem, patchPayload);
 
-        Item dbItem = itemRepository.save(patchItem);
-        return dbItem;
+        return itemRepository.save(patchItem);
     }
 
     @Transactional
