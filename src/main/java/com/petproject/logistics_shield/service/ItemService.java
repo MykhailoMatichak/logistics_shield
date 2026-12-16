@@ -5,6 +5,7 @@ import com.petproject.logistics_shield.persistence.entity.Item;
 import com.petproject.logistics_shield.persistence.repository.ItemRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.List;
@@ -16,13 +17,7 @@ import java.util.UUID;
 public class ItemService {
 
     private final ItemRepository itemRepository;
-
     private final JsonMapper jsonMapper; // for patch
-
-
-    public Item save(Item item) {
-        return itemRepository.save(item);
-    }
 
     public List<Item> findAll() {
         return itemRepository.findAll();
@@ -33,19 +28,20 @@ public class ItemService {
                 .orElseThrow(() -> new ItemNotFoundException(id));
     }
 
-    public void delete(UUID id) {
-        Item delItem = findById(id);
-        itemRepository.delete(delItem);
+    @Transactional
+    public Item saveItem(Item item) {
+        return itemRepository.save(item);
     }
 
-    public Item put(UUID id, Item item) {
+    @Transactional
+    public Item replaceItem(UUID id, Item item) {
         findById(id);//trying catch exception
-
         item.setId(id); //saved from changing Id in DB
-        return save(item); //saving
+        return saveItem(item); //saving
     }
 
-    public Item patch(UUID id, Map<String, Object> patchPayload) {
+    @Transactional
+    public Item updateItem(UUID id, Map<String, Object> patchPayload) {
 
         Item tempItem = findById(id);
 
@@ -59,6 +55,11 @@ public class ItemService {
         return dbItem;
     }
 
+    @Transactional
+    public void deleteItem(UUID id) {
+        Item delItem = findById(id);
+        itemRepository.delete(delItem);
+    }
 
 }
 

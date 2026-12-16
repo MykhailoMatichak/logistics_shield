@@ -18,7 +18,7 @@ import java.util.UUID;
 public class WarehouseService {
 
     private final WarehouseRepository warehouseRepository;
-    private final JsonMapper jsonMapper;
+    private final JsonMapper jsonMapper;//for patch
 
     public List<Warehouse> findAll() {
          return warehouseRepository.findAll();
@@ -30,19 +30,19 @@ public class WarehouseService {
     }
 
     @Transactional
-    public void createWarehouse(Warehouse warehouse) {
-        warehouseRepository.save(warehouse);
+    public Warehouse saveWarehouse(Warehouse warehouse) {
+        return warehouseRepository.save(warehouse);
     }
 
     @Transactional
     public Warehouse replaceWarehouse(Warehouse warehouse, UUID id) {
         findById(id);//check if id exist
         warehouse.setId(id);//for security save id from original entity
-        return warehouseRepository.save(warehouse);
+        return saveWarehouse(warehouse);
     }
 
     @Transactional
-    public Warehouse patchWarehouse(Map<String, Object> patchPayload, UUID id) {
+    public Warehouse updateWarehouse(Map<String, Object> patchPayload, UUID id) {
 
         Warehouse warehouse = findById(id);
         //validation

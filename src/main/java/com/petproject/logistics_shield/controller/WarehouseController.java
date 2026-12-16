@@ -3,6 +3,8 @@ package com.petproject.logistics_shield.controller;
 import com.petproject.logistics_shield.persistence.entity.Warehouse;
 import com.petproject.logistics_shield.service.WarehouseService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,8 +29,9 @@ public class WarehouseController {
     }
 
     @PostMapping
-    public void createWarehouse(@RequestBody Warehouse warehouse){
-        warehouseService.createWarehouse(warehouse);
+    public ResponseEntity<Warehouse> saveWarehouse(@RequestBody Warehouse warehouse){
+        Warehouse savedWarehouse =  warehouseService.saveWarehouse(warehouse);
+        return new ResponseEntity<>(savedWarehouse, HttpStatus.CREATED);//HTTP response
     }
 
     @PutMapping("/{id}")
@@ -38,12 +41,13 @@ public class WarehouseController {
     }
 
     @PatchMapping("/{id}")
-    public Warehouse patchWarehouse(@PathVariable UUID id,
+    public Warehouse updateWarehouse(@PathVariable UUID id,
                                   @RequestBody Map<String, Object> patchPayload){
-        return warehouseService.patchWarehouse(patchPayload, id);
+        return warehouseService.updateWarehouse(patchPayload, id);
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteWarehouse(@PathVariable UUID id){
         warehouseService.deleteWarehouse(id);
     }

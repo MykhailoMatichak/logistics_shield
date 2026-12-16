@@ -17,12 +17,6 @@ public class ItemController {
 
     private final ItemService itemService; //service injection
 
-    @PostMapping()
-    public ResponseEntity<Item> save(@RequestBody Item item) {
-        Item savedItem = itemService.save(item);
-        return new ResponseEntity<>(savedItem, HttpStatus.CREATED); //HTTP status code
-    }
-
     @GetMapping()
     public List<Item> findAll() {
         return itemService.findAll();
@@ -33,21 +27,28 @@ public class ItemController {
         return itemService.findById(id);
     }
 
+    @PostMapping
+    public ResponseEntity<Item> saveItem(@RequestBody Item item) {
+        Item savedItem = itemService.saveItem(item);
+        return new ResponseEntity<>(savedItem, HttpStatus.CREATED); //HTTP status code
+    }
+
     @PutMapping("/{id}")
-    public Item put(@PathVariable UUID id, @RequestBody Item item){
-        return itemService.put(id, item);
+    public Item replaceItem(@PathVariable UUID id,
+                            @RequestBody Item item){
+        return itemService.replaceItem(id, item);
     }
 
     @PatchMapping("/{id}")
-    public Item patch(@PathVariable UUID id,
+    public Item updateItem(@PathVariable UUID id,
                           @RequestBody Map<String, Object> patchPayload){
-        return itemService.patch(id, patchPayload);
+        return itemService.updateItem(id, patchPayload);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable UUID id){
-        itemService.delete(id);
+    public void deleteItem(@PathVariable UUID id){
+        itemService.deleteItem(id);
     }
 }
 
