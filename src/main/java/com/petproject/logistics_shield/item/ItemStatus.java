@@ -1,4 +1,4 @@
-package com.petproject.logistics_shield.persistence.entity;
+package com.petproject.logistics_shield.item;
 
 public enum ItemStatus {
     IN_STOCK,

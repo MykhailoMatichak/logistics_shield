@@ -1,6 +1,5 @@
-package com.petproject.logistics_shield.persistence.repository;
+package com.petproject.logistics_shield.item;
 
-import com.petproject.logistics_shield.persistence.entity.Item;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

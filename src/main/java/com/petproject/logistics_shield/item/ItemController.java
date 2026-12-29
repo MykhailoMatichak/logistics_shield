@@ -1,7 +1,6 @@
-package com.petproject.logistics_shield.controller;
+package com.petproject.logistics_shield.item;
 
-import com.petproject.logistics_shield.persistence.entity.Item;
-import com.petproject.logistics_shield.service.ItemService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,7 +27,7 @@ public class ItemController {
     }
 
     @PostMapping
-    public ResponseEntity<Item> saveItem(@RequestBody Item item) {
+    public ResponseEntity<Item> saveItem(@Valid @RequestBody Item item) {
         Item savedItem = itemService.saveItem(item);
         return new ResponseEntity<>(savedItem, HttpStatus.CREATED); //HTTP status code
     }

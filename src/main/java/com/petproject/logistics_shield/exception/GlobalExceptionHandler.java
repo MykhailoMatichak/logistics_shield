@@ -28,9 +28,9 @@ public class GlobalExceptionHandler{
 
     @ExceptionHandler(InvalidPatchException.class)
     public ProblemDetail handleInvalidPatchException(InvalidPatchException ex2){
-        ProblemDetail probem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex2.getMessage());
-        probem.setTitle("Invalid PATCH request");
-        probem.setProperty("timestamp", Instant.now());
-        return probem;
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex2.getMessage());
+        problem.setTitle("Invalid PATCH request");
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
     }
 }

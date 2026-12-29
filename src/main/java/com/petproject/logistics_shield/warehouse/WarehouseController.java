@@ -1,7 +1,5 @@
-package com.petproject.logistics_shield.controller;
+package com.petproject.logistics_shield.warehouse;
 
-import com.petproject.logistics_shield.persistence.entity.Warehouse;
-import com.petproject.logistics_shield.service.WarehouseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

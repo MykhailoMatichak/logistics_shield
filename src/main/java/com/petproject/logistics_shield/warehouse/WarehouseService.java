@@ -1,9 +1,7 @@
-package com.petproject.logistics_shield.service;
+package com.petproject.logistics_shield.warehouse;
 
 import com.petproject.logistics_shield.exception.InvalidPatchException;
 import com.petproject.logistics_shield.exception.WarehouseNotFoundException;
-import com.petproject.logistics_shield.persistence.entity.Warehouse;
-import com.petproject.logistics_shield.persistence.repository.WarehouseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

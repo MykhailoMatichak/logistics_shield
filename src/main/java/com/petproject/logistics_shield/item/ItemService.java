@@ -1,8 +1,7 @@
-package com.petproject.logistics_shield.service;
+package com.petproject.logistics_shield.item;
 
+import com.petproject.logistics_shield.exception.InvalidPatchException;
 import com.petproject.logistics_shield.exception.ItemNotFoundException;
-import com.petproject.logistics_shield.persistence.entity.Item;
-import com.petproject.logistics_shield.persistence.repository.ItemRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,7 +45,7 @@ public class ItemService {
         Item tempItem = findById(id);
 
         if (patchPayload.containsKey("id")) { //check if user want change id
-            throw new RuntimeException("Item id is not allowed in request body - " + id);
+            throw new InvalidPatchException("Item id is not allowed in request body - " + id);
         }
 
         Item patchItem =

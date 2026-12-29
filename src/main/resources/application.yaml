@@ -19,3 +19,13 @@ spring:
 
   main:
     banner-mode: OFF
+
+#Show JPA/Hibernate logging
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: trace
+        orm:
+          jdbc:
+            bind: trace
