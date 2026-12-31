@@ -40,16 +40,15 @@ public class WarehouseService {
     }
 
     @Transactional
-    public Warehouse updateWarehouse(Map<String, Object> patchPayload, UUID id) {
-
+    public Warehouse updateWarehouse(Map<String, Object> patchPayload,
+                                     UUID id) {
         Warehouse warehouse = findById(id);
         //validation
         if(patchPayload.containsKey("id")){
-            throw new InvalidPatchException("Warehouse id not allowed in request body - " + id);
+            throw new InvalidPatchException("Warehouse",id);
         }
         Warehouse dbWarehouse =
                 jsonMapper.updateValue(warehouse, patchPayload);
-
         return warehouseRepository.save(dbWarehouse);
     }
 

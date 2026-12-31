@@ -42,15 +42,12 @@ public class ItemService {
     @Transactional
     public Item updateItem(UUID id, Map<String, Object> patchPayload) {
 
-        Item tempItem = findById(id);
-
+        Item tempItem = findById(id);//check if exist
         if (patchPayload.containsKey("id")) { //check if user want change id
-            throw new InvalidPatchException("Item id is not allowed in request body - " + id);
+            throw new InvalidPatchException("Item",id);
         }
-
         Item patchItem =
                 jsonMapper.updateValue(tempItem, patchPayload);
-
         return itemRepository.save(patchItem);
     }
 
